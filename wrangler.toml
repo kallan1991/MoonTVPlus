@@ -14,7 +14,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "moontvplus"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "e5d74cc2-9d38-47df-9e13-8a65776b964e"
 
 # 观影室的 Durable Object。
 # 单个 hub DO 装下所有房间：客户端是先建连、后 emit room:create/join，
@@ -26,6 +26,10 @@ class_name = "WatchRoomHub"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["WatchRoomHub"]
+
+[[services]]
+binding = "SEARCH_CHUNK"
+service = "moontv-plus"
 
 # 定时任务（对齐 vercel.json 的 "0 1 * * *"）。
 # 触发器要想生效，入口必须导出 scheduled —— 见 cloudflare-worker.ts。
@@ -40,3 +44,8 @@ NODE_ENV = "production"
 BUILD_TARGET = "cloudflare"
 # cron 路由等任务真正结束再返回（CF 上不需要 Vercel 那套"先返回 202 再后台跑"）
 CRON_WAIT_FOR_COMPLETION = "true"
+SITE_BASE = "https://www.ljiji.com"
+NEXT_PUBLIC_SITE_NAME = "Allan's TV"
+NEXT_PUBLIC_STORAGE_TYPE = "d1"
+NEXT_PUBLIC_DOUBAN_PROXY_TYPE = "direct"
+NEXT_PUBLIC_DOUBAN_IMAGE_PROXY_TYPE = "server"
